@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ShopNest — DecodeLabs UI/UX Project 2 · 2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:#111;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;font-family:inherit;border:none}
+
+/* ── ANNOUNCEMENT ── */
+.ann{background:#111;color:#fff;text-align:center;padding:9px 40px;font-size:12px;letter-spacing:.5px;position:relative}
+.ann span{color:#ccc}.ann-x{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;color:#777;font-size:18px}.ann-x:hover{color:#fff}
+
+/* ── HEADER ── */
+.header{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #e8e8e8;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav{max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.logo span{color:#999}
+.nav-links{display:flex;gap:20px;font-size:14px;color:#666}
+.nav-links a:hover{color:#111}.nav-links a.active{color:#111;font-weight:700;border-bottom:2px solid #111;padding-bottom:2px}
+.nav-search{flex:1;max-width:400px;position:relative}
+.nav-search input{width:100%;padding:9px 14px 9px 38px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;outline:none;background:#f8f8f8;transition:all .2s}
+.nav-search input:focus{border-color:#aaa;background:#fff}
+.si{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:#bbb}
+.nav-actions{display:flex;gap:10px;margin-left:auto;align-items:center}
+.nbtn{padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;border:1.5px solid #e8e8e8;background:#fff;color:#555;transition:all .15s}.nbtn:hover{border-color:#aaa;color:#111}
+.cart-btn{position:relative;padding:9px 18px 9px 13px;background:#111;color:#fff;border-radius:7px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;transition:background .15s}.cart-btn:hover{background:#333}
+.cbadge{position:absolute;top:-7px;right:-7px;background:#e33;color:#fff;font-size:10px;font-weight:900;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(140deg,#f0f0f0 0%,#e4e4e4 100%);padding:60px 24px;border-bottom:1px solid #ddd}
+.hero-in{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero-eye{font-size:11px;font-weight:800;color:#888;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hero-eye i{width:22px;height:2px;background:#bbb;display:inline-block}
+.hero h1{font-size:48px;font-weight:900;line-height:1.07;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:#777}
+.hero-sub{font-size:16px;color:#666;line-height:1.8;margin-bottom:28px;max-width:460px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.btn-p{padding:13px 28px;background:#111;color:#fff;border-radius:8px;font-size:14px;font-weight:700;border:none;transition:background .15s,transform .1s}.btn-p:hover{background:#333;transform:translateY(-1px)}
+.btn-s{padding:13px 24px;background:transparent;color:#444;border-radius:8px;font-size:14px;font-weight:600;border:1.5px solid #ccc;transition:all .15s}.btn-s:hover{border-color:#777;color:#111}
+.hero-stats{display:flex;gap:28px}
+.hs-num{font-size:22px;font-weight:900}.hs-lbl{font-size:12px;color:#999}
+.hero-visual{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;border:1px solid #ddd;background:#e8e8e8}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-visual svg{width:100%;height:100%}
+.hero-card{position:absolute;bottom:20px;left:20px;background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 6px 24px rgba(0,0,0,.14);display:flex;align-items:center;gap:12px}
+.hcard-icon{font-size:24px}.hcard-t{font-size:12px;font-weight:700;color:#111}.hcard-s{font-size:11px;color:#999}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1280px;margin:0 auto;padding:52px 24px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.st{font-size:24px;font-weight:900;letter-spacing:-.5px}.ss{font-size:14px;color:#999;margin-top:3px}
+.lnk{font-size:13px;font-weight:700;color:#666;border-bottom:1.5px solid #ddd;padding-bottom:1px;background:none;cursor:pointer;transition:all .15s}.lnk:hover{color:#111;border-color:#999}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat-card{border-radius:14px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:1;border:2px solid transparent;transition:all .2s}
+.cat-card:hover{border-color:#ccc;transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.cat-card img,.cat-card svg{width:100%;height:100%;object-fit:cover;display:block}
+.cat-over{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.cat-name{font-size:14px;font-weight:800;color:#fff}.cat-cnt{font-size:11px;color:rgba(255,255,255,.75);margin-top:2px}
+
+/* ── PRODUCT CARDS ── */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:#fff;border:1.5px solid #ebebeb;border-radius:12px;overflow:hidden;transition:all .22s;position:relative}
+.pc:hover{box-shadow:0 10px 32px rgba(0,0,0,.1);transform:translateY(-4px);border-color:#ddd}
+.pc-img{aspect-ratio:1;overflow:hidden;background:#f5f5f5;position:relative;border-bottom:1px solid #f0f0f0}
+.pc-img img,.pc-img svg{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.pc:hover .pc-img img,.pc:hover .pc-img svg{transform:scale(1.06)}
+.pbadge{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;padding:3px 9px;border-radius:4px;color:#fff;letter-spacing:.4px}
+.sale-b{background:#c00}.new-b{background:#222}.hot-b{background:#d84315}
+.pwish{position:absolute;top:10px;right:10px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid #e8e8e8;cursor:pointer;transition:all .15s;box-shadow:0 1px 4px rgba(0,0,0,.08)}.pwish:hover{background:#fff0f0;border-color:#f8c}.pwish.liked{color:#e33}
+.pquick{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) translateY(6px);background:#fff;border:1.5px solid #e0e0e0;border-radius:20px;padding:6px 16px;font-size:11px;font-weight:700;white-space:nowrap;opacity:0;transition:all .2s;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.1)}.pc:hover .pquick{opacity:1;transform:translateX(-50%) translateY(0)}
+.pi{padding:14px}
+.pn{font-size:13px;font-weight:700;color:#111;margin-bottom:5px;line-height:1.4}
+.prat{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.stars{color:#f4a800;font-size:12px;letter-spacing:.5px}.rcnt{font-size:11px;color:#bbb}
+.ppr{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.pp{font-size:15px;font-weight:900}.pw{font-size:12px;color:#bbb;text-decoration:line-through}.psave{font-size:11px;background:#f0f0f0;color:#555;padding:2px 6px;border-radius:3px}
+.atc{width:100%;padding:10px;background:#111;color:#fff;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.4px;border:none;transition:background .15s}.atc:hover{background:#333}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.fc{padding:7px 17px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid #e8e8e8;background:#fff;color:#666;cursor:pointer;transition:all .15s}.fc:hover{border-color:#aaa;color:#111}.fc.on{background:#111;color:#fff;border-color:#111}
+
+/* ── TABS ── */
+.tbar{border-bottom:2px solid #f0f0f0;margin-bottom:28px}
+.tabs{display:flex}
+.tbtn{padding:12px 24px;font-size:14px;font-weight:700;color:#bbb;background:none;border:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;transition:all .15s;cursor:pointer}.tbtn:hover{color:#666}.tbtn.on{color:#111;border-bottom-color:#111}
+.tpanel{display:none}.tpanel.on{display:block}
+
+/* ── SALE BANNER ── */
+.sbanner{background:#111;color:#fff;padding:60px 24px;text-align:center}
+.sbi{max-width:620px;margin:0 auto}
+.sey{font-size:11px;color:#555;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.sbanner h2{font-size:38px;font-weight:900;letter-spacing:-.5px;margin-bottom:10px}
+.sbanner p{font-size:15px;color:#777;margin-bottom:24px}
+.cd{display:flex;gap:20px;justify-content:center;margin-bottom:28px}
+.cb{display:flex;flex-direction:column;align-items:center}
+.cn{font-size:44px;font-weight:900;line-height:1}.cl{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+.csep{font-size:36px;font-weight:900;color:#333;margin-top:2px}
+.sbtns{display:flex;gap:12px;justify-content:center}
+.btn-w{padding:13px 28px;background:#fff;color:#111;border-radius:8px;font-size:14px;font-weight:700;border:none;transition:background .15s}.btn-w:hover{background:#eee}
+.btn-g{padding:13px 24px;background:transparent;color:#fff;border-radius:8px;font-size:14px;font-weight:600;border:1.5px solid #333;transition:border-color .15s}.btn-g:hover{border-color:#777}
+
+/* ── TRUST ── */
+.trust{background:#f7f7f7;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.trust-in{max-width:1280px;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:repeat(4,1fr)}
+.ti{text-align:center;padding:0 20px;border-right:1px solid #eee}.ti:last-child{border-right:none}
+.ticon{font-size:28px;margin-bottom:10px}.ttitle{font-size:14px;font-weight:800;color:#111;margin-bottom:4px}.tdesc{font-size:12px;color:#999;line-height:1.6}
+
+/* ── NEWSLETTER ── */
+.nl{padding:64px 24px}
+.nl-in{max-width:540px;margin:0 auto;text-align:center}
+.nl h2{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-bottom:10px}
+.nl p{font-size:15px;color:#777;margin-bottom:26px}
+.nlf{display:flex;max-width:420px;margin:0 auto 12px}
+.nlf input{flex:1;padding:13px 16px;border:1.5px solid #e8e8e8;border-right:none;border-radius:8px 0 0 8px;font-size:14px;outline:none;transition:border .2s}.nlf input:focus{border-color:#aaa}
+.nlf button{padding:13px 22px;background:#111;color:#fff;font-size:14px;font-weight:700;border:none;border-radius:0 8px 8px 0;transition:background .15s}.nlf button:hover{background:#333}
+.nl-note{font-size:12px;color:#ccc}
+
+/* ── FOOTER ── */
+footer{background:#0d0d0d;color:#ddd}
+.fm{max-width:1280px;margin:0 auto;padding:56px 24px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+.fb .logo{color:#fff;display:block;margin-bottom:14px}.fb p{font-size:13px;color:#555;line-height:1.7;max-width:240px;margin-bottom:20px}
+.fsoc{display:flex;gap:10px}
+.soc{width:34px;height:34px;background:#1a1a1a;border:1px solid #252525;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#666;font-weight:700;transition:all .15s}.soc:hover{background:#222;color:#ddd;border-color:#444}
+.fc4 h4{font-size:11px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px}
+.fc4 li{margin-bottom:8px}.fc4 a{font-size:13px;color:#555;transition:color .15s}.fc4 a:hover{color:#ddd}
+.fbot{border-top:1px solid #1a1a1a}
+.fbot-in{max-width:1280px;margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.fcopy{font-size:12px;color:#444}.fleg{display:flex;gap:20px}.fleg a{font-size:12px;color:#444;transition:color .15s}.fleg a:hover{color:#aaa}
+
+/* ── CART ── */
+.cart-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300}.cart-ov.open{display:block}
+.cart-sb{position:fixed;right:0;top:0;bottom:0;width:390px;max-width:100vw;background:#fff;z-index:301;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-6px 0 32px rgba(0,0,0,.12)}.cart-sb.open{transform:translateX(0)}
+.ch{padding:20px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center}
+.ch h3{font-size:16px;font-weight:800}.cx{font-size:22px;background:none;border:none;color:#bbb}.cx:hover{color:#111}
+.ci-list{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px}
+.ci{display:flex;gap:12px;align-items:center}
+.ci-img{width:62px;height:62px;border-radius:9px;overflow:hidden;border:1px solid #f0f0f0;background:#f5f5f5;flex-shrink:0}
+.ci-img img,.ci-img svg{width:100%;height:100%;object-fit:cover}
+.cin{flex:1}.cin-name{font-size:13px;font-weight:700;line-height:1.4}.cin-p{font-size:12px;color:#999;margin-top:3px}
+.ci-rm{font-size:18px;background:none;border:none;color:#ddd}.ci-rm:hover{color:#e33}
+.cf{padding:16px 20px;border-top:1px solid #f0f0f0}
+.ctr{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin-bottom:14px}
+.btn-ck{width:100%;padding:14px;background:#111;color:#fff;border-radius:8px;font-size:14px;font-weight:700;border:none;margin-bottom:10px;transition:background .15s}.btn-ck:hover{background:#333}
+.cnote{font-size:11px;color:#ccc;text-align:center}
+
+/* ── MODAL ── */
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;padding:20px;align-items:center;justify-content:center}.mover.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:840px;max-height:92vh;overflow-y:auto;position:relative}
+.mcls{position:absolute;top:16px;right:18px;font-size:24px;background:none;border:none;color:#bbb;z-index:1}.mcls:hover{color:#111}
+.mbody{display:grid;grid-template-columns:1fr 1fr}
+.mimg{aspect-ratio:1;overflow:hidden;border-radius:18px 0 0 18px;background:#f5f5f5}
+.mimg img,.mimg svg{width:100%;height:100%;object-fit:cover}
+.minfo{padding:32px 28px}
+.mcat{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.mname{font-size:22px;font-weight:900;line-height:1.25;margin-bottom:12px}
+.mrat{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.mprice{font-size:28px;font-weight:900}.mwas{font-size:17px;color:#bbb;text-decoration:line-through}.msave{font-size:13px;background:#111;color:#fff;padding:3px 10px;border-radius:5px}
+.mdesc{font-size:14px;color:#666;line-height:1.75;margin:16px 0}
+.mlbl{font-size:11px;font-weight:800;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.qty-row{display:flex;align-items:center;border:1.5px solid #e8e8e8;border-radius:8px;overflow:hidden;width:fit-content;margin-bottom:20px}
+.qbtn{width:40px;height:40px;background:#f7f7f7;font-size:20px;border:none;color:#555;transition:background .15s}.qbtn:hover{background:#eee}
+.qval{width:48px;text-align:center;font-size:15px;font-weight:700;border:none;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;height:40px;outline:none}
+.mbtns{display:flex;flex-direction:column;gap:10px}
+.atc-lg{padding:14px;background:#111;color:#fff;border-radius:9px;font-size:14px;font-weight:700;border:none;width:100%;transition:background .15s}.atc-lg:hover{background:#333}
+.wl-btn{padding:12px;background:#fff;color:#666;border-radius:9px;font-size:14px;font-weight:600;border:1.5px solid #e8e8e8;width:100%;transition:all .15s}.wl-btn:hover{border-color:#f8c;color:#e33}
+.mtags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.mtag{font-size:11px;color:#888;background:#f5f5f5;padding:5px 11px;border-radius:5px}
+
+hr.dv{border:none;border-top:1px solid #f0f0f0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){.prod-grid{grid-template-columns:repeat(3,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.hero-in{grid-template-columns:1fr}.hero-visual{display:none}.prod-grid{grid-template-columns:repeat(2,1fr)}.trust-in{grid-template-columns:repeat(2,1fr)}.ti{border-right:none;border-bottom:1px solid #eee;padding:20px}.fm{grid-template-columns:1fr 1fr;gap:32px}.nav-links{display:none}.mbody{grid-template-columns:1fr}.mimg{border-radius:18px 18px 0 0}}
+@media(max-width:540px){.hero h1{font-size:30px}.prod-grid{grid-template-columns:1fr 1fr;gap:12px}.cat-grid{grid-template-columns:repeat(2,1fr)}.fm{grid-template-columns:1fr}.fbot-in{flex-direction:column;gap:10px}.sbanner h2{font-size:26px}.cn{font-size:30px}.sbtns{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT ── -->
+<div class="ann" id="ann">
+  🚚&nbsp; FREE SHIPPING on orders over $50 &nbsp;|&nbsp; <span>Code <strong>SAVE15</strong> for 15% off</span>
+  <button class="ann-x" onclick="this.closest('.ann').remove()">✕</button>
+</div>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <nav class="nav">
+    <a href="#" class="logo">Shop<span>Nest</span></a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" id="nav-home" onclick="goHome(event)">Home</a></li>
+      <li><a href="#" id="nav-all"  onclick="goAll(event)">All Products</a></li>
+      <li><a href="#" onclick="goHome(event);setTimeout(()=>document.getElementById('categories').scrollIntoView({behavior:'smooth'}),100)">Categories</a></li>
+      <li><a href="#" onclick="goHome(event);setTimeout(()=>document.getElementById('sale-sec').scrollIntoView({behavior:'smooth'}),100)">Deals</a></li>
+    </ul>
+    <div class="nav-search">
+      <span class="si">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products, brands…" oninput="handleSearch(this.value)" onfocus="if(this.value) goAll(event)"/>
+    </div>
+    <div class="nav-actions">
+      <button class="nbtn">Sign In</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart<span class="cbadge" id="cBadge">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div id="pg-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-eye"><i></i>New Collection 2026</div>
+      <h1>Discover Quality<br><em>at the Right</em> Price</h1>
+      <p class="hero-sub">Shop thousands of curated products from top brands. Fast delivery, easy returns, and 100% secure checkout every time.</p>
+      <div class="hero-ctas">
+        <button class="btn-p" onclick="goAll()">Shop Now →</button>
+        <button class="btn-s" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse Categories</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-num">50K+</div><div class="hs-lbl">Happy customers</div></div>
+        <div><div class="hs-num">1,200+</div><div class="hs-lbl">Products</div></div>
+        <div><div class="hs-num">4.9★</div><div class="hs-lbl">Avg rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=720&q=80" alt="Shopping" onerror="this.style.display='none';this.nextSibling.style.display='block'"/>
+      <svg style="display:none" viewBox="0 0 560 420"><rect width="560" height="420" fill="#ddd"/><text x="280" y="210" text-anchor="middle" font-size="22" fill="#bbb" font-family="sans-serif">🛍 Shopping Experience</text></svg>
+      <div class="hero-card"><div class="hcard-icon">🛡</div><div><div class="hcard-t">Secure Checkout</div><div class="hcard-s">SSL encrypted · Safe payments</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories"><div class="wrap">
+  <div class="sh"><div><div class="st">Shop by Category</div><div class="ss">Find exactly what you need</div></div><button class="lnk" onclick="goAll()">All categories →</button></div>
+  <div class="cat-grid" id="cat-grid"></div>
+</div></section>
+
+<hr class="dv">
+
+<!-- FEATURED -->
+<section id="featured"><div class="wrap" style="padding-bottom:0">
+  <div class="sh"><div><div class="st">Featured Products</div><div class="ss">Our best picks this week</div></div><button class="lnk" onclick="goAll()">View all →</button></div>
+</div><div class="wrap" style="padding-top:12px">
+  <div class="tbar"><div class="tabs">
+    <button class="tbtn on" onclick="stab(this,'tb-bs')">Best Sellers</button>
+    <button class="tbtn"    onclick="stab(this,'tb-new')">New Arrivals</button>
+    <button class="tbtn"    onclick="stab(this,'tb-sale')">On Sale</button>
+  </div></div>
+  <div class="tpanel on" id="tb-bs"><div class="prod-grid" id="h-bs"></div></div>
+  <div class="tpanel"    id="tb-new"><div class="prod-grid" id="h-new"></div></div>
+  <div class="tpanel"    id="tb-sale"><div class="prod-grid" id="h-sale"></div></div>
+</div></section>
+
+<!-- SALE BANNER -->
+<section class="sbanner" id="sale-sec"><div class="sbi">
+  <div class="sey">⚡ Limited Time Offer</div>
+  <h2>Up to 50% Off — Summer Sale</h2>
+  <p>Massive discounts across hundreds of products. Sale ends when the timer hits zero.</p>
+  <div class="cd">
+    <div class="cb"><span class="cn" id="cdh">08</span><span class="cl">Hours</span></div>
+    <span class="csep">:</span>
+    <div class="cb"><span class="cn" id="cdm">34</span><span class="cl">Mins</span></div>
+    <span class="csep">:</span>
+    <div class="cb"><span class="cn" id="cds">17</span><span class="cl">Secs</span></div>
+  </div>
+  <div class="sbtns">
+    <button class="btn-w" onclick="goAll();filterCat('all')">Shop the Sale →</button>
+    <button class="btn-g" onclick="goAll()">View All Deals</button>
+  </div>
+</div></section>
+
+<!-- TRUST -->
+<div class="trust"><div class="trust-in">
+  <div class="ti"><div class="ticon">🚚</div><div class="ttitle">Free Shipping</div><div class="tdesc">On all orders over $50. Fast 2–5 business day delivery worldwide.</div></div>
+  <div class="ti"><div class="ticon">↩️</div><div class="ttitle">Easy Returns</div><div class="tdesc">30-day hassle-free returns, no questions asked, ever.</div></div>
+  <div class="ti"><div class="ticon">🔒</div><div class="ttitle">Secure Payment</div><div class="tdesc">256-bit SSL encryption on every single transaction.</div></div>
+  <div class="ti"><div class="ticon">💬</div><div class="ttitle">24/7 Support</div><div class="tdesc">Our expert team is here to help anytime, any day.</div></div>
+</div></div>
+
+<!-- NEWSLETTER -->
+<section class="nl"><div class="nl-in">
+  <div style="font-size:32px;margin-bottom:12px">📬</div>
+  <h2>Stay in the Loop</h2>
+  <p>Join 50,000+ shoppers. Exclusive deals, new arrivals, and early sale access.</p>
+  <div class="nlf"><input type="email" id="nlEmail" placeholder="Enter your email address"/><button onclick="subNL()">Subscribe</button></div>
+  <div class="nl-note" id="nlMsg">No spam. Unsubscribe anytime.</div>
+</div></section>
+
+</div><!-- /pg-home -->
+
+<!-- ══════════ ALL PRODUCTS PAGE ══════════ -->
+<div id="pg-all" style="display:none"><div class="wrap">
+  <div class="sh">
+    <div><div class="st" id="all-title">All Products</div><div class="ss" id="all-sub">Loading…</div></div>
+    <select id="sortSel" onchange="applyF()" style="padding:9px 14px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;outline:none;background:#fff">
+      <option value="">Sort: Default</option>
+      <option value="pa">Price: Low → High</option>
+      <option value="pd">Price: High → Low</option>
+      <option value="rat">Best Rated</option>
+      <option value="new">Newest</option>
+    </select>
+  </div>
+  <div class="filters" id="filtersRow"></div>
+  <div class="prod-grid" id="all-grid"></div>
+  <div id="no-res" style="display:none;text-align:center;padding:60px 0">
+    <div style="font-size:48px;margin-bottom:16px">🔍</div>
+    <div style="font-size:16px;color:#aaa">No products found. Try a different filter or search.</div>
+  </div>
+</div></div>
+
+<!-- ── FOOTER (shared) ── -->
+<footer>
+  <div class="fm">
+    <div class="fb"><a class="logo" href="#">ShopNest</a>
+      <p>Your one-stop destination for quality products at unbeatable prices. Trusted by 50,000+ shoppers.</p>
+      <div class="fsoc"><a class="soc" href="#">f</a><a class="soc" href="#">ig</a><a class="soc" href="#">tw</a><a class="soc" href="#">yt</a></div>
+    </div>
+    <div class="fc4"><h4>Quick Links</h4><ul><li><a href="#" onclick="goHome()">Home</a></li><li><a href="#" onclick="goAll()">All Products</a></li><li><a href="#">Deals</a></li><li><a href="#">About Us</a></li></ul></div>
+    <div class="fc4"><h4>Customer Care</h4><ul><li><a href="#">Track My Order</a></li><li><a href="#">Returns & Refunds</a></li><li><a href="#">Size Guide</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div class="fc4"><h4>Contact</h4><ul><li><a href="mailto:support@shopnest.com">support@shopnest.com</a></li><li><a href="tel:18005550100">+1 800-555-0100</a></li><li><a href="#">Mon–Fri, 9am–6pm</a></li><li><a href="#">Live Chat</a></li></ul></div>
+  </div>
+  <div class="fbot"><div class="fbot-in">
+    <div class="fcopy">© 2026 ShopNest · Project 2 — DecodeLabs UI/UX Internship 2026</div>
+    <div class="fleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div></div>
+</footer>
+
+<!-- ── CART SIDEBAR ── -->
+<div class="cart-ov" id="cartOv" onclick="closeCart()"></div>
+<div class="cart-sb" id="cartSb">
+  <div class="ch"><h3>Cart (<span id="cCount">0</span> items)</h3><button class="cx" onclick="closeCart()">✕</button></div>
+  <div class="ci-list" id="cItems"></div>
+  <div class="cf" id="cFoot" style="display:none">
+    <div class="ctr"><span>Total</span><span id="cTotal">$0.00</span></div>
+    <button class="btn-ck" onclick="alert('Checkout coming soon! 🎉')">Proceed to Checkout →</button>
+    <div class="cnote">🔒 Secure checkout · Free returns · SSL</div>
+  </div>
+</div>
+
+<!-- ── PRODUCT MODAL ── -->
+<div class="mover" id="mover" onclick="if(event.target===this)closeMod()">
+  <div class="modal">
+    <button class="mcls" onclick="closeMod()">✕</button>
+    <div class="mbody">
+      <div class="mimg"><img id="mimg" src="" alt=""/></div>
+      <div class="minfo">
+        <div class="mcat" id="mcat"></div>
+        <div class="mname" id="mname"></div>
+        <div class="mrat" id="mrat"></div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px" id="mprices"></div>
+        <div class="mdesc" id="mdesc"></div>
+        <div class="mlbl">Quantity</div>
+        <div class="qty-row"><button class="qbtn" onclick="qAdj(-1)">−</button><input class="qval" id="qval" type="number" value="1" min="1"/><button class="qbtn" onclick="qAdj(1)">+</button></div>
+        <div class="mbtns">
+          <button class="atc-lg" id="matc">Add to Cart</button>
+          <button class="wl-btn" id="mwl">♡ Add to Wishlist</button>
+        </div>
+        <div class="mtags" id="mtags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════
+   INLINE SVG PRODUCT IMAGES
+   Each product gets a unique colourful SVG illustration
+═══════════════════════════ */
+function svg(content,bg='#f0f0f0'){
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="'+bg+'"/>'+content+'</svg>')}`;
+}
+
+/* Product SVG illustrations */
+const IMGS = {
+  1: svg('<circle cx="150" cy="120" r="70" fill="#ddd" stroke="#bbb" stroke-width="3"/><rect x="100" y="185" width="100" height="18" rx="9" fill="#ccc"/><rect x="90" y="190" width="14" height="35" rx="7" fill="#bbb"/><rect x="196" y="190" width="14" height="35" rx="7" fill="#bbb"/><text x="150" y="128" text-anchor="middle" font-size="11" fill="#999" font-family="sans-serif">🎧 Headphones</text>','#f5f5f5'),
+  2: svg('<rect x="90" y="80" width="120" height="140" rx="20" fill="#ddd" stroke="#bbb" stroke-width="2"/><circle cx="150" cy="150" r="28" fill="#ccc"/><rect x="130" y="80" width="40" height="8" rx="4" fill="#bbb"/><text x="150" y="155" text-anchor="middle" font-size="10" fill="#999">⌚</text><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">Smart Watch</text>','#f0f0f0'),
+  3: svg('<rect x="80" y="100" width="140" height="90" rx="20" fill="#d8d8d8" stroke="#ccc" stroke-width="2"/><circle cx="150" cy="145" r="22" fill="#ccc"/><rect x="82" y="190" width="136" height="12" rx="6" fill="#c8c8c8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🔊 Speaker</text>','#f2f2f2'),
+  4: svg('<rect x="60" y="100" width="180" height="100" rx="8" fill="#ddd" stroke="#ccc" stroke-width="2"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<rect x="${75+i*13}" y="${115+Math.floor(i/6)*40}" width="10" height="25" rx="3" fill="${i%3===0?'#c8c8c8':'#d5d5d5'}"/>`).join('')+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">⌨ Keyboard</text>','#f5f5f5'),
+  5: svg('<rect x="100" y="70" width="100" height="130" rx="10" fill="#ddd" stroke="#ccc" stroke-width="2"/><circle cx="150" cy="95" r="22" fill="#ccc"/><rect x="110" y="125" width="80" height="8" rx="4" fill="#c8c8c8"/><rect x="115" y="140" width="70" height="6" rx="3" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">📷 Webcam</text>','#f0f0f0'),
+  6: svg('<circle cx="150" cy="140" r="65" fill="#e0e0e0" stroke="#ccc" stroke-width="3"/><circle cx="150" cy="140" r="20" fill="#ccc"/><rect x="147" y="75" width="6" height="28" rx="3" fill="#bbb"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">⚡ Wireless Charger</text>','#f5f5f5'),
+  7: svg('<rect x="105" y="90" width="90" height="90" rx="18" fill="#ddd" stroke="#ccc" stroke-width="2"/><rect x="90" y="115" width="20" height="50" rx="10" fill="#ccc"/><rect x="190" y="115" width="20" height="50" rx="10" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🎵 Earbuds</text>','#f2f2f2'),
+  8: svg('<rect x="70" y="115" width="160" height="70" rx="10" fill="#ddd" stroke="#ccc" stroke-width="2"/>'+[0,1,2,3,4,5,6].map(i=>`<rect x="${85+i*22}" y="${128}" width="14" height="44" rx="4" fill="${['#c0c0c0','#ccc','#bbb','#c8c8c8','#c4c4c4','#ccc','#bbb'][i]}"/>`).join('')+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🔌 USB Hub</text>','#f5f5f5'),
+  9: svg('<ellipse cx="150" cy="200" rx="70" ry="18" fill="#ccc"/><rect x="110" y="130" width="80" height="75" rx="10" fill="#d8d8d8" stroke="#bbb" stroke-width="2"/><ellipse cx="150" cy="128" rx="42" ry="14" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">👟 Sneakers</text>','#f5f5f5'),
+  10:svg('<rect x="100" y="100" width="100" height="100" rx="8" fill="#d8d8d8" stroke="#bbb" stroke-width="2"/><circle cx="150" cy="150" r="20" fill="#bbb"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">👜 Belt</text>','#f0f0f0'),
+  11:svg('<rect x="80" y="90" width="140" height="120" rx="14" fill="#ddd" stroke="#bbb" stroke-width="2"/>'+[0,1,2,3,4].map(i=>`<rect x="${98}" y="${110+i*18}" width="${100}" height="${12}" rx="6" fill="#ccc"/>`).join('')+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">👕 Shirt</text>','#f5f5f5'),
+  12:svg('<rect x="90" y="110" width="120" height="80" rx="10" fill="#d8d8d8" stroke="#bbb" stroke-width="2"/><rect x="120" y="110" width="3" height="80" fill="#c8c8c8"/><rect x="93" y="130" width="24" height="4" rx="2" fill="#bbb"/><rect x="93" y="142" width="24" height="4" rx="2" fill="#bbb"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">💼 Wallet</text>','#f2f2f2'),
+  13:svg('<ellipse cx="150" cy="150" rx="80" ry="50" fill="#ddd" stroke="#bbb" stroke-width="2"/><ellipse cx="150" cy="150" rx="60" ry="38" fill="#e8e8e8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🕶 Sunglasses</text>','#f5f5f5'),
+  14:svg('<polygon points="90,80 210,80 220,220 80,220" fill="#ddd" stroke="#bbb" stroke-width="2"/><line x1="90" y1="80" x2="80" y2="220" stroke="#bbb" stroke-width="2"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">👜 Tote Bag</text>','#f0f0f0'),
+  15:svg('<rect x="85" y="90" width="130" height="130" rx="14" fill="#ddd" stroke="#bbb" stroke-width="2"/><circle cx="150" cy="155" r="30" fill="#ccc"/><rect x="130" y="90" width="40" height="20" rx="6" fill="#c8c8c8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">☕ Coffee Maker</text>','#f5f5f5'),
+  16:svg('<rect x="60" y="100" width="180" height="20" rx="4" fill="#ddd"/><rect x="70" y="130" width="160" height="20" rx="4" fill="#ccc"/><rect x="80" y="160" width="140" height="20" rx="4" fill="#d8d8d8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🔪 Cutting Boards</text>','#f2f2f2'),
+  17:svg('<line x1="150" y1="240" x2="150" y2="130" stroke="#ccc" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="110" r="30" fill="#ddd" stroke="#bbb" stroke-width="3"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">💡 Desk Lamp</text>','#f5f5f5'),
+  18:svg('<ellipse cx="150" cy="160" rx="60" ry="70" fill="#ddd" stroke="#bbb" stroke-width="2"/><ellipse cx="150" cy="95" rx="30" ry="15" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🌿 Diffuser</text>','#f0f0f0'),
+  19:svg([0,1,2].map(i=>`<ellipse cx="${110+i*40}" cy="${160}" rx="28" ry="16" fill="#ddd" stroke="#bbb" stroke-width="1.5"/><rect x="${82+i*40}" y="${110}" width="56" height="52" rx="5" fill="#d8d8d8" stroke="#bbb" stroke-width="1.5"/>`).join('')+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🍳 Cookware</text>','#f5f5f5'),
+  20:svg('<rect x="80" y="90" width="140" height="140" rx="10" fill="#ddd" stroke="#ccc" stroke-width="2"/><rect x="95" y="105" width="110" height="110" rx="6" fill="#e8e8e8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🛋 Pillow Cover</text>','#f2f2f2'),
+  21:svg('<rect x="120" y="70" width="60" height="140" rx="16" fill="#ddd" stroke="#ccc" stroke-width="2"/><rect x="128" y="78" width="44" height="16" rx="8" fill="#ccc"/><circle cx="150" cy="200" r="8" fill="#bbb"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🧴 Serum</text>','#f5f5f5'),
+  22:svg('<rect x="70" y="120" width="160" height="60" rx="30" fill="#ddd" stroke="#bbb" stroke-width="2"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">💪 Foam Roller</text>','#f0f0f0'),
+  23:svg('<rect x="100" y="90" width="100" height="130" rx="16" fill="#ddd" stroke="#ccc" stroke-width="2"/><rect x="115" y="105" width="70" height="90" rx="10" fill="#e4e4e4"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🧘 Posture Aid</text>','#f5f5f5'),
+  24:svg('<rect x="85" y="90" width="130" height="100" rx="16" fill="#ddd" stroke="#bbb" stroke-width="2"/><circle cx="150" cy="160" r="18" fill="#ccc"/>'+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">😴 Sound Machine</text>','#f2f2f2'),
+  25:svg('<rect x="60" y="130" width="180" height="60" rx="8" fill="#ccc"/><rect x="68" y="138" width="164" height="44" rx="6" fill="#ddd"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🧘 Yoga Mat</text>','#f5f5f5'),
+  26:svg('<rect x="120" y="65" width="60" height="155" rx="22" fill="#ddd" stroke="#ccc" stroke-width="2"/><ellipse cx="150" cy="220" rx="30" ry="10" fill="#ccc"/><ellipse cx="150" cy="65" rx="22" ry="8" fill="#ccc"/><text x="150" y="285" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">💧 Water Bottle</text>','#f0f0f0'),
+  27:svg([0,1,2].map(i=>`<rect x="${90+i*5}" y="${120+i*10}" width="${120-i*10}" height="${18}" rx="9" fill="#${['ddd','ccc','d8d8d8'][i]}" stroke="#bbb" stroke-width="1.5"/>`).join('')+'<text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">💪 Resistance Bands</text>','#f5f5f5'),
+  28:svg('<circle cx="150" cy="150" r="80" fill="none" stroke="#ccc" stroke-width="4" stroke-dasharray="12 6"/><circle cx="150" cy="70" r="14" fill="#ddd" stroke="#bbb" stroke-width="2"/><circle cx="150" cy="230" r="14" fill="#ddd" stroke="#bbb" stroke-width="2"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🪢 Jump Rope</text>','#f2f2f2'),
+  29:svg('<rect x="100" y="80" width="70" height="130" rx="14" fill="#ddd" stroke="#ccc" stroke-width="2"/><rect x="90" y="95" width="10" height="80" rx="5" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">📱 Armband</text>','#f5f5f5'),
+  30:svg('<rect x="80" y="110" width="60" height="100" rx="10" fill="#ddd" stroke="#bbb" stroke-width="2"/><rect x="160" y="110" width="60" height="100" rx="10" fill="#d8d8d8" stroke="#bbb" stroke-width="2"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🏋 Dumbbells</text>','#f0f0f0'),
+  31:svg('<rect x="70" y="100" width="160" height="110" rx="14" fill="#ddd" stroke="#bbb" stroke-width="2"/><rect x="100" y="80" width="100" height="22" rx="6" fill="#ccc"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">🎒 Gym Bag</text>','#f5f5f5'),
+  32:svg('<rect x="80" y="110" width="140" height="80" rx="10" fill="#e0e0e0" stroke="#ccc" stroke-width="2"/><rect x="90" y="120" width="120" height="60" rx="6" fill="#e8e8e8"/><text x="150" y="270" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">⚖ Digital Scale</text>','#f2f2f2'),
+};
+
+/* Real photo URLs — shown first, SVG fallback if offline */
+const PHOTOS = {
+  1:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80',
+  2:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80',
+  3:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80',
+  4:'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=500&q=80',
+  5:'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=500&q=80',
+  6:'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&q=80',
+  7:'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80',
+  8:'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=500&q=80',
+  9:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80',
+  10:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80',
+  11:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80',
+  12:'https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&q=80',
+  13:'https://images.unsplash.com/photo-1577803645773-f96470509666?w=500&q=80',
+  14:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80',
+  15:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80',
+  16:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80',
+  17:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80',
+  18:'https://images.unsplash.com/photo-1608181831718-c9e9b5b7b80b?w=500&q=80',
+  19:'https://images.unsplash.com/photo-1584990347449-a5d9f800a783?w=500&q=80',
+  20:'https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=500&q=80',
+  21:'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80',
+  22:'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=500&q=80',
+  23:'https://images.unsplash.com/photo-1526976668912-1a811878dd37?w=500&q=80',
+  24:'https://images.unsplash.com/photo-1545231027-637d2f6210f8?w=500&q=80',
+  25:'https://images.unsplash.com/photo-1601925228442-2b9f3e12b1a4?w=500&q=80',
+  26:'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&q=80',
+  27:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80',
+  28:'https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=500&q=80',
+  29:'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80',
+  30:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80',
+  31:'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80',
+  32:'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=500&q=80',
+};
+
+/* Category cover photos */
+const CAT_PHOTOS = {
+  Electronics:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=75',
+  Fashion:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=75',
+  Home:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=75',
+  Health:'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400&q=75',
+  Sports:'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&q=75',
+};
+
+/* ═══════════════════════════
+   PRODUCT DATABASE
+═══════════════════════════ */
+const PRODS = [
+  {id:1,  name:'Wireless Noise-Cancelling Headphones', cat:'Electronics', price:49.99, was:79.99,  rating:4.8, reviews:1432, badge:'sale', tab:'bs',   tags:['Wireless','ANC','30hr Battery','Foldable'],         desc:'Premium wireless headphones with active noise cancellation, 30-hour battery life, and crystal-clear audio. Foldable for easy carry.'},
+  {id:2,  name:'Smart Watch Pro Series 5',            cat:'Electronics', price:129.99,was:179.99, rating:4.9, reviews:2876, badge:'hot',  tab:'bs',   tags:['GPS','Heart Rate','7-Day Battery','Water Resistant'],desc:'Track fitness, receive notifications, and monitor health. GPS, heart-rate monitor, 7-day battery.'},
+  {id:3,  name:'Portable Bluetooth Speaker',          cat:'Electronics', price:39.00, was:59.00,  rating:4.6, reviews:945,  badge:'sale', tab:'bs',   tags:['Waterproof','360° Sound','12hr Battery'],            desc:'360° surround sound with waterproof design. Perfect for outdoor adventures and backyard parties.'},
+  {id:4,  name:'Mechanical Gaming Keyboard',          cat:'Electronics', price:89.99, was:129.99, rating:4.7, reviews:673,  badge:'sale', tab:'new',  tags:['RGB','Mechanical','N-Key Rollover','USB-C'],         desc:'RGB mechanical keyboard with tactile switches and programmable macros for the ultimate gaming experience.'},
+  {id:5,  name:'4K Webcam with Ring Light',           cat:'Electronics', price:74.99, was:110.00, rating:4.5, reviews:388,  badge:'new',  tab:'new',  tags:['4K','Ring Light','Noise Cancel','Auto Focus'],       desc:'Professional 4K webcam with built-in ring light and noise-cancelling mic. Perfect for streaming and remote work.'},
+  {id:6,  name:'Wireless Charging Pad 15W',           cat:'Electronics', price:24.99, was:39.99,  rating:4.6, reviews:1120, badge:'sale', tab:'sale', tags:['15W Fast Charge','Qi Compatible','Slim Design'],     desc:'Fast 15W Qi wireless charging pad compatible with iPhone, Samsung, and all Qi-enabled devices.'},
+  {id:7,  name:'TWS Earbuds Pro',                     cat:'Electronics', price:34.99, was:64.99,  rating:4.7, reviews:2201, badge:'sale', tab:'sale', tags:['ANC','28hr Total','IPX5','Touch Controls'],          desc:'True wireless earbuds with ANC, transparency mode, and 28-hour total battery in a compact charging case.'},
+  {id:8,  name:'USB-C Hub 7-in-1',                   cat:'Electronics', price:29.99, was:49.99,  rating:4.8, reviews:890,  badge:'sale', tab:'sale', tags:['4K HDMI','7 Ports','PD 100W','Plug & Play'],         desc:'HDMI 4K, 3× USB-A, SD card reader, USB-C PD charging, and Ethernet in one slim hub.'},
+  {id:9,  name:'Premium Running Sneakers',            cat:'Fashion',     price:89.00, was:120.00, rating:4.5, reviews:1218, badge:'sale', tab:'bs',   tags:['Lightweight','Breathable','Responsive Foam'],        desc:'Lightweight, breathable running shoes with responsive foam cushioning. Available in 8 colours.'},
+  {id:10, name:'Classic Leather Belt',                cat:'Fashion',     price:22.00, was:null,   rating:4.6, reviews:540,  badge:'new',  tab:'new',  tags:['Full-Grain Leather','Silver Buckle','Sizes 28–44'],  desc:'Full-grain leather belt with a brushed silver buckle. Suits casual and formal outfits.'},
+  {id:11, name:'Casual Linen Shirt',                  cat:'Fashion',     price:29.00, was:55.00,  rating:4.5, reviews:388,  badge:'sale', tab:'sale', tags:['100% Linen','Relaxed Fit','Machine Washable'],       desc:'Lightweight 100% linen shirt perfect for summer. Relaxed fit with button-down collar.'},
+  {id:12, name:'Leather Minimalist Wallet',           cat:'Fashion',     price:28.00, was:null,   rating:4.9, reviews:1342, badge:'new',  tab:'new',  tags:['RFID Blocking','Genuine Leather','8 Card Slots'],    desc:'Slim genuine leather bifold wallet with RFID blocking. Holds up to 8 cards plus cash.'},
+  {id:13, name:'Polarised Aviator Sunglasses',        cat:'Fashion',     price:38.00, was:65.00,  rating:4.7, reviews:620,  badge:'sale', tab:'sale', tags:['UV400','Polarised','Metal Frame','Unisex'],          desc:'UV400 polarised aviator sunglasses with lightweight metal frame and scratch-resistant lenses.'},
+  {id:14, name:'Canvas Tote Bag',                     cat:'Fashion',     price:18.00, was:null,   rating:4.4, reviews:275,  badge:'new',  tab:'new',  tags:['Natural Canvas','15 kg Capacity','Eco Friendly'],    desc:'Heavy-duty natural canvas tote with interior zip pocket and reinforced stitching. Holds 15 kg.'},
+  {id:15, name:'Smart Coffee Maker Pro',              cat:'Home',        price:69.00, was:null,   rating:4.4, reviews:401,  badge:'new',  tab:'new',  tags:['12-Cup','Built-in Grinder','App Control'],           desc:'12-cup programmable coffee maker with built-in grinder and smartphone scheduling.'},
+  {id:16, name:'Bamboo Cutting Board Set (3)',        cat:'Home',        price:24.99, was:44.00,  rating:4.8, reviews:876,  badge:'sale', tab:'sale', tags:['Set of 3','Bamboo','Antimicrobial','Dishwasher Safe'],desc:'3 premium bamboo cutting boards (S/M/L). Eco-friendly, antimicrobial, dishwasher safe.'},
+  {id:17, name:'LED Adjustable Desk Lamp',            cat:'Home',        price:22.99, was:null,   rating:4.5, reviews:567,  badge:'new',  tab:'new',  tags:['5 Colour Temps','USB Charging','Memory Function'],   desc:'Flexible LED desk lamp with 5 colour temps, 7 brightness levels, and USB charging port.'},
+  {id:18, name:'Aromatherapy Diffuser 500ml',         cat:'Home',        price:31.99, was:49.99,  rating:4.7, reviews:732,  badge:'sale', tab:'bs',   tags:['500ml','7-Colour LED','Auto Shut-Off','Ultra-Quiet'], desc:'Ultrasonic cool-mist diffuser with 7-colour LED, auto shut-off, 10-hour continuous runtime.'},
+  {id:19, name:'Non-Stick Cookware Set 5pc',          cat:'Home',        price:79.99, was:130.00, rating:4.6, reviews:518,  badge:'sale', tab:'sale', tags:['Ceramic Non-Stick','Oven Safe','Induction Ready'],    desc:'5-piece non-stick ceramic cookware set — 2 frying pans, 2 saucepans, stockpot. Oven safe 450°F.'},
+  {id:20, name:'Linen Throw Pillow Covers (2)',       cat:'Home',        price:16.99, was:null,   rating:4.5, reviews:290,  badge:'new',  tab:'new',  tags:['Set of 2','Machine Washable','Hidden Zipper'],        desc:'Set of 2 natural linen cushion covers with hidden zipper. Available in 8 neutral colours.'},
+  {id:21, name:'Vitamin C Brightening Serum 30ml',   cat:'Health',      price:12.00, was:24.00,  rating:4.6, reviews:1399, badge:'sale', tab:'sale', tags:['15% Vitamin C','Hyaluronic Acid','Cruelty Free'],     desc:'15% Vitamin C + Hyaluronic Acid serum that visibly reduces dark spots and boosts collagen in 4 weeks.'},
+  {id:22, name:'Foam Roller Deep Tissue',             cat:'Health',      price:19.99, was:34.99,  rating:4.8, reviews:644,  badge:'sale', tab:'sale', tags:['High Density','Tri-Zone Grid','Full Body','33cm'],    desc:'High-density EVA foam roller with tri-zone grid for targeted myofascial release.'},
+  {id:23, name:'Digital Posture Corrector',           cat:'Health',      price:27.99, was:44.00,  rating:4.4, reviews:360,  badge:'new',  tab:'new',  tags:['Vibration Alert','App Tracking','USB Rechargeable'],  desc:'Wearable posture corrector with vibration alerts, companion app, and adjustable straps.'},
+  {id:24, name:'Sleep Sound Machine',                 cat:'Health',      price:36.99, was:54.00,  rating:4.9, reviews:1100, badge:'hot',  tab:'bs',   tags:['30 Sounds','Night Light','Timer','Memory Function'],  desc:'30 soothing sounds (white noise, rain, ocean, fan). Night light, timer, memory function.'},
+  {id:25, name:'Yoga Mat Premium Non-Slip',           cat:'Sports',      price:34.99, was:null,   rating:4.8, reviews:889,  badge:'new',  tab:'new',  tags:['6mm Thick','TPE Material','Alignment Lines'],         desc:'6mm thick non-slip TPE yoga mat with alignment lines and carry strap. 183×61 cm.'},
+  {id:26, name:'Stainless Steel Water Bottle 1L',     cat:'Sports',      price:18.99, was:34.99,  rating:4.7, reviews:1560, badge:'sale', tab:'sale', tags:['1 Litre','24hr Cold','12hr Hot','BPA Free'],          desc:'Double-wall vacuum insulated bottle keeps drinks cold 24hrs and hot 12hrs. BPA-free.'},
+  {id:27, name:'Adjustable Resistance Bands Set',     cat:'Sports',      price:21.99, was:null,   rating:4.6, reviews:720,  badge:'new',  tab:'new',  tags:['5 Resistance Levels','Door Anchor','Ankle Straps'],   desc:'Set of 5 latex resistance bands (10–50 lb) with door anchor, ankle straps, and carry bag.'},
+  {id:28, name:'Jump Rope Speed Cable',               cat:'Sports',      price:14.99, was:24.00,  rating:4.5, reviews:430,  badge:'sale', tab:'sale', tags:['360° Ball Bearing','Adjustable','HIIT Ready'],        desc:'Lightweight speed jump rope with 360° ball-bearing handles. Ideal for cardio and HIIT.'},
+  {id:29, name:'Running Armband Phone Holder',        cat:'Sports',      price:12.99, was:null,   rating:4.4, reviews:315,  badge:'new',  tab:'new',  tags:['Fits 6.8"','Sweat Proof','Reflective','Key Pocket'],  desc:'Sweat-proof neoprene armband fits all phones up to 6.8". Reflective strips and key pocket.'},
+  {id:30, name:'Hex Dumbbell Set 2×5kg',              cat:'Sports',      price:42.99, was:68.00,  rating:4.7, reviews:590,  badge:'sale', tab:'bs',   tags:['2×5 kg','Foam Grip','Hex Design','Home Gym'],         desc:'Pair of 5 kg hex dumbbells with foam-coated grip. Non-roll flat edges for home gyms.'},
+  {id:31, name:'Gym Bag Large 40L',                   cat:'Sports',      price:39.99, was:60.00,  rating:4.6, reviews:465,  badge:'sale', tab:'sale', tags:['40 Litres','Wet/Dry Pocket','Shoe Compartment'],      desc:'Durable 40-litre sports duffel with wet/dry compartment, shoe pocket, padded strap.'},
+  {id:32, name:'Smart Digital Bathroom Scale',        cat:'Health',      price:29.99, was:49.99,  rating:4.8, reviews:1020, badge:'sale', tab:'bs',   tags:['13 Metrics','Bluetooth App','330 lb Capacity'],       desc:'Bluetooth body composition scale tracking 13 metrics: weight, BMI, body fat, muscle, water%, and more.'},
+];
+
+/* ── IMAGE HELPER ── */
+function imgTag(id, alt, cls='') {
+  const photo = PHOTOS[id], fallback = IMGS[id]||'';
+  return `<img src="${photo}" alt="${alt}" class="${cls}" loading="lazy" onerror="this.src='${fallback}'"/>`;
+}
+
+/* ── PAGE ROUTING ── */
+function goHome(e){ if(e)e.preventDefault(); document.getElementById('pg-home').style.display=''; document.getElementById('pg-all').style.display='none'; document.getElementById('nav-home').classList.add('active'); document.getElementById('nav-all').classList.remove('active'); window.scrollTo(0,0); }
+function goAll(e){ if(e)e.preventDefault(); document.getElementById('pg-home').style.display='none'; document.getElementById('pg-all').style.display=''; document.getElementById('nav-all').classList.add('active'); document.getElementById('nav-home').classList.remove('active'); window.scrollTo(0,0); applyF(); }
+function filterCat(c){ goAll(); currentCat=c; document.querySelectorAll('.fc').forEach(b=>b.classList.toggle('on',b.dataset.cat===c)); applyF(); }
+
+/* ── CART ── */
+let cart=[];
+function addToCart(id,qty=1){ const p=PRODS.find(x=>x.id===id); if(!p)return; const ex=cart.find(i=>i.id===id); if(ex)ex.qty+=qty; else cart.push({id,name:p.name,price:p.price,qty}); updateCart(); openCart(); }
+function removeCI(id){ cart=cart.filter(i=>i.id!==id); updateCart(); }
+function updateCart(){
+  const tot=cart.reduce((s,i)=>s+i.price*i.qty,0), cnt=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cBadge').textContent=cnt;
+  document.getElementById('cCount').textContent=cnt;
+  document.getElementById('cTotal').textContent='$'+tot.toFixed(2);
+  const el=document.getElementById('cItems'), ft=document.getElementById('cFoot');
+  if(!cart.length){
+    el.innerHTML='<div style="text-align:center;color:#ccc;padding:52px 0"><div style="font-size:44px;margin-bottom:14px">🛒</div><div style="font-size:14px">Your cart is empty</div><br><button class="btn-p" style="font-size:13px;padding:10px 22px" onclick="closeCart();goAll()">Start Shopping →</button></div>';
+    ft.style.display='none';
+  } else {
+    el.innerHTML=cart.map(i=>`<div class="ci"><div class="ci-img">${imgTag(i.id,i.name)}</div><div class="cin"><div class="cin-name">${i.name}</div><div class="cin-p">$${i.price.toFixed(2)} × ${i.qty} = <strong>$${(i.price*i.qty).toFixed(2)}</strong></div></div><button class="ci-rm" onclick="removeCI(${i.id})">✕</button></div>`).join('');
+    ft.style.display='block';
+  }
+}
+function openCart(){ document.getElementById('cartOv').classList.add('open'); document.getElementById('cartSb').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ document.getElementById('cartOv').classList.remove('open'); document.getElementById('cartSb').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ── PRODUCT CARD ── */
+function pcard(p){
+  const save=p.was?(p.was-p.price).toFixed(2):null;
+  const bl=p.badge==='sale'?'sale-b':p.badge==='new'?'new-b':'hot-b';
+  const bt=p.badge==='sale'?'SALE':p.badge==='new'?'NEW':'🔥 HOT';
+  return `<div class="pc">
+    <div class="pc-img">
+      ${imgTag(p.id,p.name)}
+      <span class="pbadge ${bl}">${bt}</span>
+      <button class="pwish" onclick="toggleWish(this)" title="Wishlist">♡</button>
+      <button class="pquick" onclick="openMod(${p.id})">Quick View</button>
+    </div>
+    <div class="pi">
+      <div class="pn">${p.name}</div>
+      <div class="prat"><span class="stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span><span class="rcnt">${p.rating} (${p.reviews.toLocaleString()})</span></div>
+      <div class="ppr"><span class="pp">$${p.price.toFixed(2)}</span>${p.was?`<span class="pw">$${p.was.toFixed(2)}</span><span class="psave">Save $${save}</span>`:''}</div>
+      <button class="atc" onclick="addToCart(${p.id})">Add to Cart</button>
+    </div>
+  </div>`;
+}
+
+/* ── TABS (home) ── */
+function stab(btn,id){ document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on')); document.querySelectorAll('.tpanel').forEach(p=>p.classList.remove('on')); btn.classList.add('on'); document.getElementById(id).classList.add('on'); }
+
+/* ── CATEGORIES ── */
+function renderCats(){
+  const cats=['Electronics','Fashion','Home','Health','Sports'];
+  const cnt={Electronics:8,Fashion:6,Home:6,Health:4,Sports:8};
+  document.getElementById('cat-grid').innerHTML=cats.map(c=>`
+    <div class="cat-card" onclick="filterCat('${c}')">
+      <img src="${CAT_PHOTOS[c]}" alt="${c}" onerror="this.style.display='none'"/>
+      <svg style="display:none" viewBox="0 0 200 200"><rect width="200" height="200" fill="#ddd"/></svg>
+      <div class="cat-over"><div class="cat-name">${c}</div><div class="cat-cnt">${cnt[c]} products</div></div>
+    </div>`).join('');
+}
+
+/* ── ALL PRODUCTS FILTERS + SORT ── */
+const CATS=['All','Electronics','Fashion','Home','Health','Sports'];
+let currentCat='all', currentSearch='';
+function buildFilters(){
+  document.getElementById('filtersRow').innerHTML=CATS.map(c=>`<button class="fc ${c==='All'?'on':''}" data-cat="${c.toLowerCase()}" onclick="filterCat('${c.toLowerCase()}')">${c}</button>`).join('');
+}
+function applyF(){
+  const sort=document.getElementById('sortSel').value;
+  let list=[...PRODS];
+  if(currentSearch){ const q=currentSearch.toLowerCase(); list=list.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q))); }
+  if(currentCat&&currentCat!=='all') list=list.filter(p=>p.cat.toLowerCase()===currentCat);
+  if(sort==='pa') list.sort((a,b)=>a.price-b.price);
+  if(sort==='pd') list.sort((a,b)=>b.price-a.price);
+  if(sort==='rat') list.sort((a,b)=>b.rating-a.rating);
+  if(sort==='new') list.sort((a,b)=>b.id-a.id);
+  document.getElementById('all-grid').innerHTML=list.map(pcard).join('');
+  document.getElementById('all-title').textContent=currentSearch?`Search: "${currentSearch}"`:currentCat!=='all'?PRODS.find(p=>p.cat.toLowerCase()===currentCat)?.cat||'Products':'All Products';
+  document.getElementById('all-sub').textContent=`Showing ${list.length} item${list.length!==1?'s':''}`;
+  document.getElementById('no-res').style.display=list.length?'none':'block';
+  document.getElementById('all-grid').style.display=list.length?'':'none';
+}
+function handleSearch(q){ currentSearch=q.trim(); if(currentSearch) goAll(); applyF(); }
+
+/* ── MODAL ── */
+function openMod(id){
+  const p=PRODS.find(x=>x.id===id);
+  document.getElementById('mimg').src=PHOTOS[id]||IMGS[id];
+  document.getElementById('mimg').onerror=function(){this.src=IMGS[id]};
+  document.getElementById('mcat').textContent=p.cat;
+  document.getElementById('mname').textContent=p.name;
+  document.getElementById('mrat').innerHTML=`<span class="stars" style="font-size:16px">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</span><span style="font-size:13px;color:#aaa">${p.rating} · ${p.reviews.toLocaleString()} reviews</span>`;
+  const save=p.was?(p.was-p.price).toFixed(2):null;
+  document.getElementById('mprices').innerHTML=`<span class="mprice">$${p.price.toFixed(2)}</span>${p.was?`<span class="mwas">$${p.was.toFixed(2)}</span><span class="msave">Save $${save}</span>`:''}`;
+  document.getElementById('mdesc').textContent=p.desc;
+  document.getElementById('mtags').innerHTML=p.tags.map(t=>`<span class="mtag">${t}</span>`).join('');
+  document.getElementById('qval').value=1;
+  document.getElementById('matc').onclick=()=>{addToCart(p.id,parseInt(document.getElementById('qval').value)||1);closeMod();};
+  document.getElementById('mwl').onclick=function(){this.textContent=this.textContent.includes('♡')?'♥ Wishlisted!':'♡ Add to Wishlist';this.style.color=this.textContent.includes('♥')?'#e33':'';};
+  document.getElementById('mover').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMod(){ document.getElementById('mover').classList.remove('open'); document.body.style.overflow=''; }
+function qAdj(d){ const v=parseInt(document.getElementById('qval').value)||1; document.getElementById('qval').value=Math.max(1,v+d); }
+
+/* ── WISHLIST ── */
+function toggleWish(btn){ btn.classList.toggle('liked'); btn.textContent=btn.classList.contains('liked')?'♥':'♡'; }
+
+/* ── NEWSLETTER ── */
+function subNL(){ const v=document.getElementById('nlEmail').value.trim(),m=document.getElementById('nlMsg'); if(!v||!v.includes('@')){m.textContent='⚠️ Please enter a valid email.';m.style.color='#c00';return;} m.textContent='✅ Subscribed! Welcome to the club.';m.style.color='#080';document.getElementById('nlEmail').value=''; }
+
+/* ── COUNTDOWN ── */
+let secs=8*3600+34*60+17;
+setInterval(()=>{ if(secs<=0)return; secs--; const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60; document.getElementById('cdh').textContent=String(h).padStart(2,'0'); document.getElementById('cdm').textContent=String(m).padStart(2,'0'); document.getElementById('cds').textContent=String(s).padStart(2,'0'); },1000);
+
+/* ── INIT ── */
+renderCats();
+buildFilters();
+const bs=PRODS.filter(p=>p.tab==='bs').slice(0,8);
+const nw=PRODS.filter(p=>p.tab==='new').slice(0,8);
+const sl=PRODS.filter(p=>p.tab==='sale').slice(0,8);
+document.getElementById('h-bs').innerHTML=bs.map(pcard).join('');
+document.getElementById('h-new').innerHTML=nw.map(pcard).join('');
+document.getElementById('h-sale').innerHTML=sl.map(pcard).join('');
+applyF();
+updateCart();
+</script>
+</body>
+</html>
